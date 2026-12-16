@@ -71,6 +71,10 @@ The app lives in the menu bar (no Dock icon, no window at launch). `build_app.sh
 - `Info.plist`, `build_app.sh`, `make_icon.py`, `AppIcon.icns` — bundle metadata, build script and icon sources.
 - `docs/` — README images.
 
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md). You are free to use, modify and share this app for any noncommercial purpose. Commercial use — including selling it, bundling it into a paid product, or using it for commercial advantage — is not permitted. For commercial licensing, contact the author.
+
 ## Notes
 
 - This is an unofficial companion app and is not affiliated with Stremio.
