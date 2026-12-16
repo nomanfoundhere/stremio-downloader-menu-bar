@@ -1,0 +1,6 @@
+.build/
+*.app/
+AppIcon-1024.png
+AppIcon.iconset/
+.DS_Store
+.tear-failures/
