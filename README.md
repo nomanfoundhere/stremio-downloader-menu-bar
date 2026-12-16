@@ -50,6 +50,7 @@ The app lives in the menu bar (no Dock icon, no window at launch).
 
 ```sh
 brew tap nomanfoundhere/tap
+brew trust nomanfoundhere/tap
 brew install --cask --no-quarantine nomanfoundhere/tap/stremio-downloader
 ```
 
