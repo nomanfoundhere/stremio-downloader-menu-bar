@@ -51,10 +51,11 @@ The app lives in the menu bar (no Dock icon, no window at launch).
 ```sh
 brew tap nomanfoundhere/tap
 brew trust nomanfoundhere/tap
-brew install --cask --no-quarantine nomanfoundhere/tap/stremio-downloader
+brew install --cask nomanfoundhere/tap/stremio-downloader
+xattr -dr com.apple.quarantine "/Applications/Stremio Downloader.app"
 ```
 
-`--no-quarantine` skips the Gatekeeper prompt for this unsigned build. After a later upgrade, run `brew upgrade --cask --no-quarantine stremio-downloader`.
+Homebrew no longer offers a flag to skip the Gatekeeper check, so after installing or upgrading this unsigned build, clear the quarantine attribute as shown or right-click the app and choose **Open** on first launch.
 
 ### Build from source
 
