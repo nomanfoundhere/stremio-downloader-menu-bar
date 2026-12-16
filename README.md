@@ -34,7 +34,30 @@ Stremio plays everything through a local streaming server on `127.0.0.1:11470`. 
 
 ## Install
 
-Build from source (Xcode command line tools required):
+### Download the release
+
+1. Download `StremioDownloader-3.3.zip` from [Releases](https://github.com/nomanfoundhere/stremio-downloader-menu-bar/releases/latest) and unzip it.
+2. Drag **Stremio Downloader.app** into `/Applications`.
+3. The app is ad-hoc signed but not notarized by Apple, so the first launch is blocked by Gatekeeper. Right-click the app and choose **Open**, or run:
+
+```sh
+xattr -dr com.apple.quarantine "/Applications/Stremio Downloader.app"
+```
+
+The app lives in the menu bar (no Dock icon, no window at launch).
+
+### Homebrew
+
+```sh
+brew tap nomanfoundhere/tap
+brew install --cask --no-quarantine nomanfoundhere/tap/stremio-downloader
+```
+
+`--no-quarantine` skips the Gatekeeper prompt for this unsigned build. After a later upgrade, run `brew upgrade --cask --no-quarantine stremio-downloader`.
+
+### Build from source
+
+Xcode command line tools required:
 
 ```sh
 git clone https://github.com/nomanfoundhere/stremio-downloader-menu-bar.git
@@ -44,7 +67,7 @@ ditto "Stremio Downloader.app" "/Applications/Stremio Downloader.app"
 open -g "/Applications/Stremio Downloader.app"
 ```
 
-The app lives in the menu bar (no Dock icon, no window at launch). `build_app.sh` compiles the app, copies `Info.plist` and `AppIcon.icns`, and ad-hoc signs the bundle.
+`build_app.sh` compiles the app, copies `Info.plist` and `AppIcon.icns`, and ad-hoc signs the bundle.
 
 ## Usage
 
@@ -73,7 +96,7 @@ The app lives in the menu bar (no Dock icon, no window at launch). `build_app.sh
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE.md). You are free to use, modify and share this app for any noncommercial purpose. Commercial use — including selling it, bundling it into a paid product, or using it for commercial advantage — is not permitted. For commercial licensing, contact the author.
+[MIT](LICENSE).
 
 ## Notes
 
