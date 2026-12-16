@@ -1549,13 +1549,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 if let previewIndex = CommandLine.arguments.firstIndex(of: "--preview"), previewIndex + 1 < CommandLine.arguments.count {
     let outPath = CommandLine.arguments[previewIndex + 1]
+    let lightMode = previewIndex + 2 < CommandLine.arguments.count && CommandLine.arguments[previewIndex + 2] == "light"
     Task { @MainActor in
         let model = DownloaderModel()
         model.refreshNow()
-        if model.backendID == "surge" {
-            model.surgeJobs.append(SurgeJob(id: "preview", label: "S01E05 — Balloonenstein", folderPath: model.folderPath, hint: "preview.mkv", phase: "downloading", downloaded: 58_200_000, total: 138_667_283, speed: 5_400_000))
-        } else {
-            model.downloads.append(DownloadItem(id: ObjectIdentifier(NSObject()), label: "S01E05 — Balloonenstein", fraction: 0.42, written: 58_200_000, total: 138_667_283))
+        model.folderPath = DownloaderModel.defaultDownloadsPath
+        model.backendID = "surge"
+        if let torrent = model.torrents.first, let fifth = torrent.files.first(where: { $0.index == 4 }) {
+            model.select(torrent, fifth)
+        }
+        if let target = model.target {
+            let info = displayInfo(target.file)
+            let label = info.code.map { "\($0) — \(info.title)" } ?? info.title
+            model.surgeJobs.append(SurgeJob(id: "preview", label: label, folderPath: model.folderPath, hint: target.file.name, phase: "downloading", downloaded: 58_200_000, total: target.file.length, speed: 5_400_000))
         }
         let view = DownloaderContent(model: model,
                                      onDownload: {}, onOpenStremio: {},
@@ -1563,14 +1569,21 @@ if let previewIndex = CommandLine.arguments.firstIndex(of: "--preview"), preview
                                      onReveal: {}, onAbout: {}, onQuit: {})
             .background(Color(nsColor: .windowBackgroundColor))
         let hosting = NSHostingView(rootView: view)
+        hosting.appearance = NSAppearance(named: lightMode ? .aqua : .darkAqua)
         let size = hosting.fittingSize
         hosting.frame = NSRect(origin: .zero, size: size)
         hosting.layoutSubtreeIfNeeded()
-        if let rep = hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds) {
+        let scale: CGFloat = 2
+        if let rep = NSBitmapImageRep(bitmapDataPlanes: nil,
+                                      pixelsWide: Int(size.width * scale),
+                                      pixelsHigh: Int(size.height * scale),
+                                      bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                      colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) {
+            rep.size = size
             hosting.cacheDisplay(in: hosting.bounds, to: rep)
             if let png = rep.representation(using: .png, properties: [:]) {
                 try? png.write(to: URL(fileURLWithPath: outPath))
-                print("wrote preview \(outPath) size=\(Int(size.width))x\(Int(size.height))")
+                print("wrote preview \(outPath) size=\(Int(size.width))x\(Int(size.height)) @2x")
             }
         } else {
             print("render failed")
